@@ -1,0 +1,75 @@
+/* Base */
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; font-family: Segoe UI, sans-serif; }
+body { background: #fdf8f3; }
+
+.recommended-section { width: min(1200px, 92%); margin: 48px auto; }
+
+.header-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+
+.title { font-size: clamp(24px, 2.2vw + 12px, 36px); font-weight: 800; color: #c72b2b; }
+.title span { font-weight: 500; font-style: italic; color: #666; }
+
+.controls { display: flex; gap: 8px; }
+.nav-btn {
+  width: 40px; height: 40px; border-radius: 50%; border: none;
+  background: #fff; box-shadow: 0 4px 12px rgba(0,0,0,.12);
+  font-size: 18px; cursor: pointer; transition: all .2s ease;
+}
+.nav-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0,0,0,.18); }
+
+/* ---------- Slider: ใช้ scroll-snap กันพลาด ---------- */
+.slider{
+  overflow-x: auto; overflow-y: hidden;
+  border-radius: 16px;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  scroll-behavior: smooth;
+}
+
+.slider::-webkit-scrollbar {
+  display: none;           
+}
+
+/* แทร็กกับการ์ด */
+.track{
+  display: flex;
+  gap: 20px;
+  padding-bottom: 8px;
+  /* ไม่ต้อง transition transform แล้ว */
+}
+
+.card{
+  background: #fff;
+  width: clamp(220px, 28vw, 260px);
+  min-width: clamp(220px, 28vw, 260px);
+  border-radius: 14px;
+  box-shadow: 0 6px 16px rgba(0,0,0,.12);
+  overflow: hidden;
+  transition: transform .25s ease, box-shadow .25s ease;
+  /* สำคัญ: ไม่ให้ยืด และสแนปหัวการ์ด */
+  flex: 0 0 auto;
+  scroll-snap-align: start;
+  position: relative;
+  cursor: pointer;
+}
+.card:hover { transform: translateY(-6px); box-shadow: 0 10px 26px rgba(0,0,0,.18); }
+.card:active { transform: translateY(-2px) scale(.985); }
+
+.card img { width: 100%; height: 160px; object-fit: cover; display: block; transition: transform .35s ease; }
+.card:hover img { transform: scale(1.04); }
+
+.card h3 { margin: 10px 12px 6px; color: #d22; font-size: 16px; }
+.card p  { margin: 0 12px 14px; color: #666; font-size: 14px; }
+
+/* Ripple (ใช้กับ JS ด้านล่าง) */
+.card .ripple{
+  position:absolute; border-radius:50%; transform:scale(0);
+  background: rgba(199,43,43,.25); pointer-events:none; animation:ripple .6s ease-out forwards;
+}
+@keyframes ripple{ to{ transform:scale(4); opacity:0; } }
+
+/* Dots */
+.dots{ display:flex; justify-content:center; gap:8px; margin-top:10px; }
+.dot{ width:8px; height:8px; border-radius:999px; background:#d7d7d7; transition:width .25s ease, background .25s ease; }
+.dot.active{ width:24px; background:#c72b2b; }
