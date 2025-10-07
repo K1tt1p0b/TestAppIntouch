@@ -3,55 +3,67 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Recommended Recipes — Slider</title>
+  <title>title</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <section class="recommended-section">
+  <section class="recommended-section" aria-label="Recommended recipes">
+    <div class="bg-overlay" aria-hidden="true"></div>
+
     <div class="header-row">
       <h2 class="title">RECOMMENDED <span>Recipes</span></h2>
       <div class="controls">
-        <button class="nav-btn prev" aria-label="Previous">&#10094;</button>
-        <button class="nav-btn next" aria-label="Next">&#10095;</button>
+        <button class="nav-btn prev" aria-label="Previous recipe" title="Previous">&#10094;</button>
+        <button class="nav-btn next" aria-label="Next recipe" title="Next">&#10095;</button>
       </div>
     </div>
 
-    <div class="slider">
+    <div class="slider" role="region" aria-roledescription="carousel" aria-label="Recipe slider" tabindex="0">
       <div class="track">
-        <article class="card">
-          <img src="images/thang-noodle.jpg" alt="Thang Noodle" />
+        <article class="card" tabindex="0" aria-label="Thang Noodle, 20 mins, Easy">
+          <figure class="media">
+            <img src="images/thang-noodle.jpg" alt="Thang Noodle" />
+          </figure>
           <h3>THANG NOODLE</h3>
-          <p>20 mins | Easy</p>
+          <p class="meta"><span>20 mins</span><span> Easy</span></p>
         </article>
 
-        <article class="card">
-          <img src="images/mango-sticky-rice.jpg" alt="Mango Sticky Rice" />
+        <article class="card" tabindex="0" aria-label="Mango Sticky Rice, 30 mins, Medium">
+          <figure class="media">
+            <img src="images/mango-sticky-rice.jpg" alt="Mango Sticky Rice" />
+          </figure>
           <h3>MANGO STICKY RICE</h3>
-          <p>30 mins | Medium</p>
+          <p class="meta"><span>30 mins</span><span> Medium</span></p>
         </article>
 
-        <article class="card">
-          <img src="images/corn-spicy-salad.jpg" alt="Corn Spicy Salad" />
+        <article class="card" tabindex="0" aria-label="Corn Spicy Salad, 15 mins, Easy">
+          <figure class="media">
+            <img src="images/corn-spicy-salad.jpg" alt="Corn Spicy Salad" />
+          </figure>
           <h3>CORN SPICY SALAD</h3>
-          <p>15 mins | Easy</p>
+          <p class="meta"><span>15 mins</span><span> Easy</span></p>
         </article>
 
-        <article class="card">
-          <img src="images/khao-man-kai.jpg" alt="Khao Man Kai" />
+        <article class="card" tabindex="0" aria-label="Khao Man Kai, 20 mins, Easy">
+          <figure class="media">
+            <img src="images/khao-man-kai.jpg" alt="Khao Man Kai" />
+          </figure>
           <h3>Khao Man Kai</h3>
-          <p>20 mins | Easy</p>
+          <p class="meta"><span>20 mins</span><span> Easy</span></p>
         </article>
 
-        <article class="card">
-          <img src="images/tom-yum.jpg" alt="Tom Yum" />
+        <article class="card" tabindex="0" aria-label="Tom Yum, 28 mins, Easy">
+          <figure class="media">
+            <img src="images/tom-yum.jpg" alt="Tom Yum" />
+          </figure>
           <h3>Tom Yum</h3>
-          <p>28 mins | Easy</p>
+          <p class="meta"><span>28 mins</span><span> Easy</span></p>
         </article>
-
       </div>
     </div>
 
-    <div class="dots"></div>
+    <div class="dots" aria-label="Slide navigation"></div>
+    <div class="sr-only" aria-live="polite" id="announce"></div>
   </section>
 
   <script src="slider.js"></script>
