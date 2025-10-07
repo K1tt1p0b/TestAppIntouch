@@ -47,7 +47,7 @@ const io = new IntersectionObserver((entries)=>{
   });
 },{
   root: slider,
-  threshold: 0.6   // เห็น ≥60% ถือว่าอยู่สไลด์นั้น
+  threshold: 0.1   // เห็น ≥10% ถือว่าอยู่สไลด์นั้น
 });
 cards.forEach(c=>io.observe(c));
 
